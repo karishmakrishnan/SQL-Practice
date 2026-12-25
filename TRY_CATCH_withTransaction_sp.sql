@@ -1,0 +1,50 @@
+BEGIN TRY
+
+    BEGIN TRANSACTION;
+
+    -- SQL operations
+
+    COMMIT TRANSACTION;
+
+END TRY
+
+BEGIN CATCH
+
+    ROLLBACK TRANSACTION;
+
+END CATCH;
+
+SELECT * FROM [dbo].[DimCustomer1]
+
+TRUNCATE  TABLE [dbo].[DimCustomer1];
+CREATE OR ALTER PROCEDURE usp_tryTest
+AS
+BEGIN
+BEGIN TRY
+	BEGIN TRANSACTION
+	PRINT 'ETL Started'
+
+	INSERT INTO DimCustomer1
+	(
+	CustomerID, CustomerName, City
+	)
+	SELECT
+	CustomerID, CustomerName, City
+	FROM StgCustomer
+
+	PRINT 'Data insertion completed'
+	COMMIT TRANSACTION
+	PRINT 'ETL Completed'
+END TRY
+BEGIN CATCH
+	SELECT 
+		ERROR_LINE() AS line,
+		ERROR_MESSAGE() AS msg,
+		ERROR_PROCEDURE() AS sp
+	IF @@TRANCOUNT > 0
+		ROLLBACK TRANSACTION
+	THROW;
+END CATCH
+END
+
+EXEC usp_tryTest
