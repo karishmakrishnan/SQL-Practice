@@ -86,3 +86,4 @@ EXEC @Status = usp_LoadCustomerETL
 	@InsertedRow = @Count OUTPUT
 
 SELECT @Status AS ExecutionStatus, @Count AS InsertedRow
+SELECT * FROM ETL_AuditLog_Practice
