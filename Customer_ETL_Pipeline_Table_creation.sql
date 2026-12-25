@@ -26,3 +26,15 @@ CREATE TABLE ETL_AuditLog_Practice
     ExecutionStatus VARCHAR(20),
     ErrorMessage VARCHAR(4000)
 );
+INSERT INTO StgCustomer_ETL
+(
+    CustomerID,
+    CustomerName,
+    City
+)
+VALUES
+(101, 'Karishma', 'Bengaluru'),
+(102, 'Rahul', 'Mumbai'),
+(103, 'Priya', 'Chennai');
+
+SELECt * FROM StgCustomer_ETL
