@@ -39,7 +39,7 @@ SELECT * FROM StagingSales
 CREATE TABLE TargetSales(SaleID INT, Amount INT)
 
 DECLARE @Batch INT = 2
-DECLARE @LatestsaleID INT = 0
+DECLARE @LatestsaleID INT = 2
 DECLARE @RowNumber INT = 1
 
 WHILE @RowNumber > 0
@@ -81,4 +81,6 @@ ALTER TABLE TargetSales
 ADD CONSTRAINT pk PRIMARY KEY(SaleID) 
 ALTER TABLE TargetSales
 ALTER COLUMN SaleID INT NOT NULL
+
+
 
