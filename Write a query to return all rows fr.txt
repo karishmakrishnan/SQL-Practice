@@ -1,0 +1,78 @@
+Write a query to return all rows from a table called Employees.
+1. SELECT * FROM Employees
+
+Return Name, Department, Salary from Employees.
+2. SELECT Name,Department,Salary FROM Employees
+
+Return employees whose salary is greater than 50000.
+3. SELECT * FROM Employees
+	WHERE Salary > 50000
+
+Return orders from Orders table where OrderDate is between '2024-01-01' and '2024-06-30'.
+4.SELECT * FROM Orders 
+  WHERE OrderDate BETWEEN '2024-01-01' AND '2024-06-30'
+
+Return employees who work in departments: 'HR', 'Finance', 'IT'.
+5. SELECT * FROM Employees
+	WHERE Department IN ('HR', 'Finance', 'IT')
+
+Find employees whose name starts with 'A'.
+6. SELECT ID, Name FROM Employees
+   WHERE Name LIKE 'A%'
+
+Return all employees sorted by Salary descending.
+7. SELECT * FROM Employees
+	ORDER BY Salary DESC
+
+Return the distinct list of departments from the Employees table.
+8. SELECT DISTINCT Department FROM Employees
+
+Return employee names and their department names from Employees and Departments tables.
+9. SELECT Employees.Name, Departments.DepartmentName
+FROM Employees
+INNER JOIN Department ON Employees.DepID = Department.DptID
+
+Return all employees and their matching department names. Show null for unmatched departments.
+10. SELECT Employees.Name, Departments.DepartmentName
+FROM Employees 
+LEFT JOIN Department ON Employees.DepID = Department.DptID
+
+Get employees who are in 'IT' department and have salary greater than 60000.
+11. SELECT Name,DepartmentName 
+	FROM Employees
+	WHERE Salary > 60000 AND DepartmentName = 'IT'
+
+Return departments with more than 5 employees.
+12. SELECT Department, COUNT(EmpID) AS Employee_count
+	FROM Employees
+	GROUP BY Department
+	HAVING COUNT(EmpID) > 5
+
+Return total employees, average salary, highest salary, lowest salary.
+13. SELECT COUNT(EmpID) AS total_emp, AVG(Sakary) AS acvg_salary, MAX(Salary) as Highest_salary, MIN(Salary) AS lowest_Salary
+	FROM Employees
+
+Count the number of non-null phone numbers in Employees table.
+14. SELECT COUNT(ph_no) AS ph_count FROM EMployees
+
+Return products with their category name for categories where IsActive = 1.
+15. SELECT Products.product_id, Products.Name, Categories.catName
+FROM Products
+INNER JOIN Categories ON Products.category_id = Categories.category_id
+WHERE IsActive = 1
+
+Sort employees by Department ascending and Salary descending.
+16. SELECT * FROM Employees
+ORDER BY Department ASC, Salary DESC
+
+Return employees who belong to IT or Finance AND salary > 45000.
+17. SELECT * FROM Employees
+WHERE Department IN('IT','Finance') AND Salary > 45000
+
+Return employee name and yearly salary (Salary * 12 as YearlySalary).
+18. SELECT Name, Salary*12 AS Yearlysalary
+	FROM Employees
+
+Return the first 5 highest-paid employees.
+19. SELECT TOP 5 * FROM Employees
+	ORDER BY Salary DESC

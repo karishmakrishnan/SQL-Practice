@@ -1,0 +1,27 @@
+Q6. Missing Invoice Numbers
+Gaps and Islands | Hard
+Invoices(InvoiceID). Return every missing integer between the minimum and maximum invoice IDs.
+Sample input / schema
+1001, 1002, 1005, 1006, 1010
+Expected result / success criteria
+1003, 1004, 1007, 1008, 1009
+
+WITH Invoice_number AS (
+    SELECT InvoiceID,
+           LEAD(InvoiceID) OVER(ORDER BY InvoiceID) AS next_value
+    FROM Invoices
+),
+MissignInvoice AS(
+SELECT Invoice + 1 AS MissingNumber
+FROM Invoice_Number
+WHERE Invoice+1 < next_value
+
+UNION ALL
+
+SELECT
+    MissingNumber + 1,
+    next_value
+FROM MissingInvoices
+WHERE MissingNumber + 1 < next_value
+)
+SELECT MissingNumber

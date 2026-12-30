@@ -1,0 +1,13 @@
+Q5. Running Total of Sales
+Window Aggregates | Medium
+Sales(SaleID, SaleDate, Amount). Calculate running total ordered by SaleDate, then SaleID.
+Sample input / schema
+(1, 2026-01-01, 100)
+(2, 2026-01-02, 200)
+(3, 2026-01-03, 150)
+Expected result / success criteria
+(1, 100), (2, 300), (3, 450)
+
+
+SELECT SaleID, SaleDate, Amount, SUM(Amount) OVER(ORDER BY SaleDate, SaleID) AS Running_Total
+FROM Sales
